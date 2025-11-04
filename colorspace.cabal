@@ -1,0 +1,54 @@
+cabal-version:      3.8
+name:               colorspace
+-- https://pvp.haskell.org
+-- PVP summary:     +-+------- breaking API changes
+--                  | | +----- non-breaking API additions
+--                  | | | +--- code changes with no API change
+version:            1.0.0.0
+synopsis:
+    A library for color calculation and conversion between color 
+
+license:            MIT
+license-file:       LICENSE
+-- alternatively licenses under BSD 3; see ./LICENSE-BSD
+
+author:             Erin Torno
+maintainer:         erintorno@gmail.com
+category:           Graphics
+build-type:         Simple
+extra-doc-files:    CHANGELOG.md
+
+common common-config
+    ghc-options: -Wall -Werror -Wincomplete-record-updates -Wredundant-constraints -Wincomplete-uni-patterns
+    default-extensions:
+        DataKinds
+        DuplicateRecordFields
+        MultiWayIf
+        OverloadedRecordDot
+        RecordWildCards
+
+library
+    import:           common-config
+    exposed-modules:  Data.ColorSpace
+                    , Data.ColorSpace.Class
+                    , Data.ColorSpace.Linear
+                    , Data.ColorSpace.Named
+                    , Data.ColorSpace.Types
+    build-depends:    base    >=4.17 && <5
+                    , deepseq
+    hs-source-dirs:   src
+    default-language: GHC2021
+
+test-suite colorspace-test
+    import:           common-config
+    default-language: GHC2021
+    type:             exitcode-stdio-1.0
+    hs-source-dirs:   test
+    main-is:          Spec.hs
+    other-modules:    Data.ColorSpace.HSVSpec
+                    , Data.ColorSpace.RGBSpec
+    build-depends:    base >=4.17 && <5
+                    , colorspace
+                    , hspec
+                    , HUnit
+    build-tool-depends: hspec-discover:hspec-discover == 2.*
